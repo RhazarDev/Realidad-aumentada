@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi objeto — Realidad Aumentada</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+<model-viewer
+    id="viewer"
+    src="modelo3d_optimizado.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    tone-mapping="neutral"
+    shadow-intensity="1">
+
+ <button class="Hotspot" slot="hotspot-2" data-position="0.027688318786931745m -0.11941772335627296m 0.08874577883434065m" data-normal="-0.16408185617656007m -0.9848225450818059m -0.05658355920450268m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Socket</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-position="0.05428475116799263m -0.11757002864502743m 0.025407497676494903m" data-normal="-0.1777896485560706m -0.9623551794421966m -0.20558051820901366m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Ventilador CPU</div>
+    </button><button class="Hotspot" slot="hotspot-6" data-position="0.18814662567335394m 0.03551217899128112m -0.03807335299329903m" data-normal="0.16110540222714026m -0.9854570045321613m 0.05403278256513719m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">ATX Principal</div>
+    </button><button class="Hotspot" slot="hotspot-7" data-position="0.10954653302744481m 0.010724480856332666m -0.06440361917154341m" data-normal="0.25270299366665044m -0.965862368093341m 0.057018268064160535m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Slots RAM</div>
+    </button><button class="Hotspot" slot="hotspot-9" data-position="-0.05391201538091238m -0.013519300835051568m -0.2433470279935753m" data-normal="0.08161901454233032m -0.9833832809395427m 0.16215936369423511m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Slots DIMM</div>
+    </button><button class="Hotspot" slot="hotspot-10" data-position="-0.005434029056937746m -0.022964758705025554m -0.1015553671712707m" data-normal="0.04653075272844075m -0.9938222424856432m 0.10075832169767604m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Disipador Chipset</div>
+    </button><button class="Hotspot" slot="hotspot-11" data-position="-0.059732150869497486m 0.009698671223740421m -0.15802057627161864m" data-normal="-0.08477566603556178m -0.9774587362228107m 0.19335848941779865m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Batería BIOS</div>
+    </button><button class="Hotspot" slot="hotspot-12" data-position="-0.2286710023756211m 0.011367765905781368m -0.2711630929477405m" data-normal="0.009471513910738324m -0.9998366872023372m 0.015391210104949662m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Panel Frontal</div>
+    </button><button class="Hotspot" slot="hotspot-14" data-position="-0.13685677608025162m -0.035846389096034256m 0.09917889065168234m" data-normal="0.056110301286179734m -0.9984222122621793m -0.002172590865800902m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Conector VGA</div>
+    </button>
+
+ <div class="progress-bar hide" slot="progress-bar">
+    <div class="update-bar"></div>
+  </div>
+
+  <button slot="ar-button" id="ar-button">Ver en tu espacio</button>
+
+</model-viewer>
+
+<script>
+  // Mostrar/ocultar la etiqueta al PULSAR el hotspot (no al pasar el ratón,
+  // que no funciona en pantalla táctil). Solo una etiqueta abierta a la vez.
+  document.querySelectorAll('.Hotspot').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wasOpen = btn.classList.contains('is-open');
+      document.querySelectorAll('.Hotspot').forEach(function (b) {
+        b.classList.remove('is-open');
+      });
+      if (!wasOpen) btn.classList.add('is-open');
+    });
+  });
+
+  // Barra de progreso mientras carga el modelo 3D
+  var viewer = document.querySelector('#viewer');
+  viewer.addEventListener('progress', function (event) {
+    var bar = viewer.querySelector('.update-bar');
+    var progressBar = viewer.querySelector('.progress-bar');
+    var pct = event.detail.totalProgress * 100;
+    bar.style.width = pct + '%';
+    if (pct === 100) {
+      progressBar.classList.add('hide');
+    } else {
+      progressBar.classList.remove('hide');
+    }
+  });
+</script>
+
+</body>
+</html>
